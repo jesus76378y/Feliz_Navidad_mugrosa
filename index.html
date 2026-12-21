@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo para ti</title>
+<style>
+:root{--bg:#0f3d2e;--tinta:#fff8e7;--papel:#8f1d2c;--caja:#b3202f;--tapa:#d22f3f;--lazo:#f2c14e;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--tinta);font:1.05rem/1.7 Georgia,serif;text-align:center}
+h1{font-weight:400;font-style:italic;margin-bottom:64px}
+button{all:unset;cursor:pointer;display:block;width:200px;margin:auto}
+button:focus-visible{outline:3px solid var(--lazo);outline-offset:12px}
+.regalo{position:relative;height:190px;animation:late 2s ease-in-out infinite}
+.caja,.tapa{position:absolute;background:var(--caja)}
+.caja{inset:50px 10px 0;border-radius:0 0 12px 12px}
+.tapa{top:20px;left:0;right:0;height:42px;border-radius:8px;background:var(--tapa);transition:transform .7s,opacity .7s;z-index:1}
+.caja::after,.tapa::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 14px);width:28px;background:var(--lazo)}
+.tapa::before{content:"";position:absolute;bottom:100%;left:calc(50% - 25px);width:50px;height:24px;border:10px solid var(--lazo);border-radius:50%}
+.abierto .regalo{animation:none}
+.abierto .tapa{transform:translateY(-110px) rotate(-22deg);opacity:0}
+button span{display:block;margin-top:20px}
+article{max-width:34rem;background:var(--papel);padding:36px 24px;border-radius:16px;animation:sube 1s}
+article h2{font-weight:400;margin-bottom:20px}
+article p{margin-bottom:20px}
+[hidden]{display:none}
+@keyframes late{50%{transform:scale(1.05)}}
+@keyframes sube{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+article{border:3px double var(--lazo)}
+.nieve{position:fixed;top:-5vh;color:#fff;opacity:.7;pointer-events:none;animation:cae linear infinite}
+@keyframes cae{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.nieve{display:none}}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <h1>🎄 Feliz Navidad, mi amor 🎄</h1>
+  <button id="boton">
+    <div class="regalo"><div class="tapa"></div><div class="caja"></div></div>
+    <span>Toca tu regalo para abrirlo</span>
+  </button>
+</main>
+
+<article id="poema" tabindex="-1" hidden>
+<h2>Mi regalo de Navidad ⭐</h2>
+<p>No supe en qué momento sucedió,<br>
+si fue tu risa abriendo la mañana<br>
+o esa manera tuya de mirarme<br>
+como quien deja abierta una ventana.<br>
+Solo sé que llegaste despacito,<br>
+sin pedirle permiso a mi rutina,<br>
+y desde entonces todo lo que toco<br>
+tiene algo de tu luz en cada esquina.</p>
+<p>Me gustas cuando cuentas tus historias<br>
+y te pierdes a mitad del camino,<br>
+cuando frunces la frente si algo piensas,<br>
+cuando dices mi nombre y lo adivino.<br>
+Me gustan tus silencios a mi lado,<br>
+que no pesan, no exigen, no hacen ruido,<br>
+porque en ellos descanso como nadie<br>
+y me siento, por fin, bien recibido.</p>
+<p>No te prometo un cielo sin tormentas,<br>
+ni días que no traigan su cansancio,<br>
+te prometo quedarme en los difíciles<br>
+y caminar contigo, paso a paso.<br>
+Te ofrezco mi paciencia y mis abrazos,<br>
+mi mano cuando tiemble tu confianza,<br>
+un café compartido los domingos<br>
+y un rincón donde crezca la esperanza.</p>
+<p>Si alguna vez dudaras de ti misma,<br>
+ven a mirarte un rato con mis ojos:<br>
+verás a la mujer que yo contemplo,<br>
+valiente aun con miedos y despojos,<br>
+tan llena de ternura y de coraje,<br>
+tan única, tan tuya, tan inmensa,<br>
+que quererte no ha sido una tarea,<br>
+sino la más dichosa consecuencia.</p>
+<p>Por eso este regalo tan pequeño<br>
+guarda dentro una cosa verdadera:<br>
+mi deseo de elegirte cada día,<br>
+en verano, en otoño, en primavera,<br>
+y también en el frío del invierno,<br>
+cuando falte calor en cualquier parte.<br>
+Feliz de haber llegado hasta tu vida,<br>
+mi plan favorito siempre es amarte.</p>
+</article>
+
+<script>
+for(let i=0;i<40;i++){
+  const c=document.createElement('i');
+  c.className='nieve';c.textContent='❄';c.setAttribute('aria-hidden','true');
+  c.style.left=Math.random()*97+'vw';
+  c.style.fontSize=8+Math.random()*14+'px';
+  c.style.animationDuration=6+Math.random()*8+'s';
+  c.style.animationDelay=-Math.random()*14+'s';
+  document.body.appendChild(c);
+}
+const boton=document.getElementById('boton');
+boton.addEventListener('click',()=>{
+  boton.classList.add('abierto');
+  boton.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('inicio').hidden=true;
+    const p=document.getElementById('poema');
+    p.hidden=false;
+    p.focus({preventScroll:true});
+  },900);
+});
+</script>
+</body>
+</html>
